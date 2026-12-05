@@ -1,4 +1,4 @@
-package day1
+package solutions
 
 import (
 	"bufio"
@@ -9,8 +9,15 @@ import (
 	"strings"
 )
 
-//go:embed input.txt
+//go:embed input1.txt
 var input string
+
+func init() {
+	Register("1", DaySols{
+		Part1: d1p1,
+		Part2: d1p2,
+	})
+}
 
 type idcount struct {
 	id    int
@@ -37,7 +44,7 @@ func parseIDs(initial int16) [1000]int16 {
 	return ids
 }
 
-func Solution1() {
+func d1p1() {
 	ids := parseIDs(0)
 	var top3 [3]idcount
 	// Find top3
@@ -66,7 +73,7 @@ func Solution1() {
 	fmt.Println(res)
 }
 
-func Solution2() {
+func d1p2() {
 	ids := parseIDs(math.MaxInt16)
 	// Find top3
 	var top3 [3]idcount

@@ -1,28 +1,35 @@
-package day2
+package solutions
 
 import (
 	_ "embed"
 	"fmt"
 )
 
-//go:embed input.txt
-var input string
+//go:embed input2.txt
+var input2 string
 
-func Solution1() {
+func init() {
+	Register("2", DaySols{
+		Part1: d2p1,
+		Part2: d2p2,
+	})
+}
+
+func d2p1() {
 	curr := 'r'
 	traveled := 0
-	for _, ins := range input[:len(input)-1] {
+	for _, ins := range input2[:len(input2)-1] {
 		traveled += move(byte(curr), byte(ins))
 		curr = ins
 	}
 	fmt.Println(traveled)
 }
 
-func Solution2() {
+func d2p2() {
 	var counts [6]int
 	traveled := 0
-	for _, label := range input[:len(input)-1] {
-		counts[posFromLabel(byte(label))]++
+	for _, label := range input2[:len(input2)-1] {
+		counts[d2PosFromLabel(byte(label))]++
 	}
 	traveled += 6 * counts[0]
 	var curr byte = 'r'
@@ -30,7 +37,7 @@ func Solution2() {
 		if counts[pos] == 0 {
 			continue
 		}
-		next := labelFromPos(pos)
+		next := d2LabelFromPos(pos)
 		traveled += move(curr, next)
 		traveled += 6 * (counts[pos] - 1)
 		curr = next
@@ -39,8 +46,8 @@ func Solution2() {
 }
 
 func move(curr, next byte) int {
-	cPos := posFromLabel(curr)
-	nPos := posFromLabel(next)
+	cPos := d2PosFromLabel(curr)
+	nPos := d2PosFromLabel(next)
 	if cPos == nPos {
 		return 6
 	} else if nPos > cPos {
@@ -51,7 +58,7 @@ func move(curr, next byte) int {
 }
 
 // Pattern: roygbv
-func posFromLabel(pos byte) int {
+func d2PosFromLabel(pos byte) int {
 	switch pos {
 	case 'r':
 		return 0
@@ -70,7 +77,7 @@ func posFromLabel(pos byte) int {
 }
 
 // Pattern: roygbv
-func labelFromPos(pos int) byte {
+func d2LabelFromPos(pos int) byte {
 	switch pos {
 	case 0:
 		return 'r'

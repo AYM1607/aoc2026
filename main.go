@@ -3,8 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/AYM1607/aoc2026/day1"
-	"github.com/AYM1607/aoc2026/day2"
+	"github.com/AYM1607/aoc2026/solutions"
 )
 
 func main() {
@@ -14,20 +13,5 @@ func main() {
 
 	day := os.Args[1]
 	part := os.Args[2]
-	switch day {
-	case "1":
-		switch part {
-		case "1":
-			day1.Solution1()
-		case "2":
-			day1.Solution2()
-		}
-	case "2":
-		switch part {
-		case "1":
-			day2.Solution1()
-		case "2":
-			day2.Solution2()
-		}
-	}
+	solutions.Dispatch(day, part)
 }
